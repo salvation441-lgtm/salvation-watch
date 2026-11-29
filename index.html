@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvation Watch - Make Am Yours</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#000;color:#fff;display:flex;justify-content:center;padding:12px}
+.app{width:100%;max-width:400px;background:linear-gradient(180deg,#2b1d00,#0a0700,#1a1200);border:2px solid #FFD700;border-radius:30px;padding:20px;box-shadow:0 0 40px rgba(255,215,0,.4)}
+.logo{text-align:center;font-weight:900;font-size:24px;letter-spacing:2px}
+.logo span{color:#FFD700}
+.logo small{display:block;font-size:10px;letter-spacing:5px;color:#ccc}
+.profile{text-align:center;margin-top:12px}
+.profile img{width:75px;height:75px;border-radius:50%;border:3px solid #FFD700;object-fit:cover;background:#222}
+.profile b{display:block;margin-top:5px;color:#FFD700;font-size:18px}
+.profile label{font-size:12px;color:#FFD700;text-decoration:underline;cursor:pointer}
+.time{text-align:center;font-size:46px;font-weight:900;color:#FFD700;text-shadow:0 0 25px #FFD700;margin-top:12px}
+.date{text-align:center;opacity:.8}
+.analog{width:170px;height:170px;border:4px solid #FFD700;border-radius:50%;margin:18px auto;position:relative;background:radial-gradient(circle,#3a2a00,#000);box-shadow:0 0 30px #FFD700}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;border-radius:5px}
+#h{width:5px;height:40px;background:#FFD700}
+#m{width:4px;height:60px;background:#fff}
+#s{width:2px;height:70px;background:#FF2D55}
+.dot{position:absolute;left:50%;top:50%;width:12px;height:12px;background:#FFD700;border-radius:50%;transform:translate(-50%,-50%)}
+.card{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.4);border-radius:18px;padding:14px;margin-top:12px}
+input{width:100%;padding:10px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
+button{width:100%;padding:12px;border:none;border-radius:20px;background:#FFD700;color:#000;font-weight:800;margin-top:10px;cursor:pointer}
+.footer{text-align:center;font-size:11px;opacity:.6;margin-top:12px}
+#welcome{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);display:flex;justify-content:center;align-items:center;padding:20px;z-index:99}
+.wbox{background:#1a1200;border:2px solid #FFD700;border-radius:25px;padding:22px;width:100%;max-width:340px;text-align:center}
+.wbox h2{color:#FFD700}
+.wbox p{font-size:13px;opacity:.8;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="welcome"><div class="wbox"><h2>Welcome to<br>SALVATION WATCH ★</h2><p>Make am yours. Put your name & photo.</p><input type="text" id="nameInput" placeholder="Enter your name e.g. Kwame"><label style="color:#FFD700;font-size:13px">📸 Choose your photo</label><input type="file" id="photoWelcome" accept="image/*"><button onclick="saveUser()">START MY WATCH →</button></div></div>
+<div class="app"><div class="logo">SALVATION<span> ★</span><small>CUSTOM WATCH • ACCRA</small></div><div class="profile"><img id="myPhoto" src="https://i.pravatar.cc/150?img=12"><b id="userName">Your Name</b><small>Salvation Studio Member</small><br><label for="photoInput">📸 Change Photo</label><input type="file" id="photoInput" accept="image/*" style="display:none"><br><button onclick="changeName()" style="background:#222;color:#FFD700;border:1px solid #FFD700;padding:6px;font-size:12px;margin-top:6px">✏️ Change Name</button></div><div class="time" id="time">--:--:--</div><div class="date" id="date"></div><div class="analog"><div class="hand" id="h"></div><div class="hand" id="m"></div><div class="hand" id="s"></div><div class="dot"></div></div><div class="card"><b>🌤️ Accra Weather - LIVE</b><br><span id="weather" style="font-size:22px">Loading...</span><br><small id="weather2">Fetching...</small></div><div class="card"><b>⏰ Real Alarm</b><br><input type="time" id="alarmTime"><button onclick="setAlarm()">SET ALARM - E GO RING</button><small id="alarmStatus">No alarm set</small></div><div class="footer">Made by SALVATION STUDIO • Share am to your friends</div></div>
+<script>
+let alarmSet="";
+function loadUser(){let n=localStorage.getItem('salvationName');let p=localStorage.getItem('salvationPhoto');if(n){document.getElementById('userName').textContent=n;document.getElementById('welcome').style.display='none';}if(p){document.getElementById('myPhoto').src=p;}}
+function saveUser(){let n=document.getElementById('nameInput').value.trim();if(!n){alert("Abeg put your name first");return;}localStorage.setItem('salvationName',n);document.getElementById('userName').textContent=n;let f=document.getElementById('photoWelcome').files[0];if(f){let r=new FileReader();r.onload=function(e){localStorage.setItem('salvationPhoto',e.target.result);document.getElementById('myPhoto').src=e.target.result;};r.readAsDataURL(f);}document.getElementById('welcome').style.display='none';}
+function changeName(){let n=prompt("Enter new name",localStorage.getItem('salvationName')||"");if(n){localStorage.setItem('salvationName',n);document.getElementById('userName').textContent=n;}}
+function tick(){let n=new Date(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();let ap=h>=12?'PM':'AM',h12=h%12||12;document.getElementById('time').textContent=String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ap;document.getElementById('date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});document.getElementById('s').style.transform=`translateX(-50%) rotate(${s*6}deg)`;document.getElementById('m').style.transform=`translateX(-50%) rotate(${m*6+s*0.1}deg)`;document.getElementById('h').style.transform=`translateX(-50%) rotate(${(h%12)*30+m*0.5}deg)`;if(alarmSet){let cur=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');if(cur===alarmSet && s<3){ringAlarm();}}}
+function setAlarm(){alarmSet=document.getElementById('alarmTime').value;document.getElementById('alarmStatus').textContent="Alarm set for "+alarmSet;alert("Alarm set for "+alarmSet);}
+function ringAlarm(){let ctx=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<5;i++){let o=ctx.createOscillator();o.connect(ctx.destination);o.frequency.value=880;o.start(ctx.currentTime+i*0.4);o.stop(ctx.currentTime+i*0.4+0.3);}if(navigator.vibrate) navigator.vibrate([500,200,500]);alert("⏰ SALVATION ALARM! Time don reach!");alarmSet="";}
+document.getElementById('photoInput').addEventListener('change',function(e){let r=new FileReader();r.onload=function(ev){localStorage.setItem('salvationPhoto',ev.target.result);document.getElementById('myPhoto').src=ev.target.result;};r.readAsDataURL(e.target.files[0]);});
+async function getWeather(){try{let res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=5.6037&longitude=-0.1870&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code');let d=await res.json();let c=d.current;document.getElementById('weather').textContent=Math.round(c.temperature_2m)+'°C • Accra Live';document.getElementById('weather2').textContent='Humidity '+c.relative_humidity_2m+'% • Wind '+c.wind_speed_10m+' km/h';}catch(e){document.getElementById('weather').textContent='24°C • Partly Cloudy';}}
+loadUser();setInterval(tick,1000);tick();getWeather();
+</script>
+</body>
+</html>
