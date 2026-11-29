@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salvation Watch - Make Am Yours</title>
+<title>Salvation Watch - Powered by Salvation Tech</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#000;color:#fff;display:flex;justify-content:center;padding:12px}
@@ -25,7 +25,8 @@ body{background:#000;color:#fff;display:flex;justify-content:center;padding:12px
 .card{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.4);border-radius:18px;padding:14px;margin-top:12px}
 input{width:100%;padding:10px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
 button{width:100%;padding:12px;border:none;border-radius:20px;background:#FFD700;color:#000;font-weight:800;margin-top:10px;cursor:pointer}
-.footer{text-align:center;font-size:11px;opacity:.6;margin-top:12px}
+.btn2{background:#222;color:#FFD700;border:1px solid #FFD700}
+.footer{text-align:center;font-size:11px;opacity:.8;margin-top:14px;line-height:1.6}
 #welcome{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);display:flex;justify-content:center;align-items:center;padding:20px;z-index:99}
 .wbox{background:#1a1200;border:2px solid #FFD700;border-radius:25px;padding:22px;width:100%;max-width:340px;text-align:center}
 .wbox h2{color:#FFD700}
@@ -34,12 +35,25 @@ button{width:100%;padding:12px;border:none;border-radius:20px;background:#FFD700
 </head>
 <body>
 <div id="welcome"><div class="wbox"><h2>Welcome to<br>SALVATION WATCH ★</h2><p>Make am yours. Put your name & photo.</p><input type="text" id="nameInput" placeholder="Enter your name e.g. Kwame"><label style="color:#FFD700;font-size:13px">📸 Choose your photo</label><input type="file" id="photoWelcome" accept="image/*"><button onclick="saveUser()">START MY WATCH →</button></div></div>
-<div class="app"><div class="logo">SALVATION<span> ★</span><small>CUSTOM WATCH • ACCRA</small></div><div class="profile"><img id="myPhoto" src="https://i.pravatar.cc/150?img=12"><b id="userName">Your Name</b><small>Salvation Studio Member</small><br><label for="photoInput">📸 Change Photo</label><input type="file" id="photoInput" accept="image/*" style="display:none"><br><button onclick="changeName()" style="background:#222;color:#FFD700;border:1px solid #FFD700;padding:6px;font-size:12px;margin-top:6px">✏️ Change Name</button></div><div class="time" id="time">--:--:--</div><div class="date" id="date"></div><div class="analog"><div class="hand" id="h"></div><div class="hand" id="m"></div><div class="hand" id="s"></div><div class="dot"></div></div><div class="card"><b>🌤️ Accra Weather - LIVE</b><br><span id="weather" style="font-size:22px">Loading...</span><br><small id="weather2">Fetching...</small></div><div class="card"><b>⏰ Real Alarm</b><br><input type="time" id="alarmTime"><button onclick="setAlarm()">SET ALARM - E GO RING</button><small id="alarmStatus">No alarm set</small></div><div class="footer">Made by SALVATION STUDIO • Share am to your friends</div></div>
+<div class="app">
+<div class="logo">SALVATION<span> ★</span><small>CUSTOM WATCH • ACCRA</small></div>
+<div class="profile"><img id="myPhoto" src="https://i.pravatar.cc/150?img=12"><b id="userName">Your Name</b><small>Salvation Studio Member</small><br><label for="photoInput">📸 Change Photo</label><input type="file" id="photoInput" accept="image/*" style="display:none"><br><button onclick="changeName()" style="background:#222;color:#FFD700;border:1px solid #FFD700;padding:6px;font-size:12px;margin-top:6px">✏️ Change Name</button></div>
+<div class="time" id="time">--:--:--</div><div class="date" id="date"></div>
+<div class="analog"><div class="hand" id="h"></div><div class="hand" id="m"></div><div class="hand" id="s"></div><div class="dot"></div></div>
+<div class="card"><b>🌤️ Accra Weather - LIVE</b><br><span id="weather" style="font-size:22px">Loading...</span><br><small id="weather2">Fetching...</small></div>
+<div class="card"><b>🎵 Salvation Music</b><br><button onclick="toggleMusic()" id="musicBtn">▶️ PLAY MUSIC</button><small>Press to play / stop</small><audio id="myMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio></div>
+<div class="card"><b>⏰ Real Alarm</b><br><input type="time" id="alarmTime"><button onclick="setAlarm()">SET ALARM - E GO RING</button><small id="alarmStatus">No alarm set</small></div>
+<div class="card"><b>📤 Share This Watch</b><br><button onclick="shareWatch()">📤 SHARE TO WHATSAPP / FRIENDS</button><button class="btn2" onclick="copyLink()">🔗 COPY LINK</button><small id="shareStatus"></small></div>
+<div class="footer">Made by SALVATION STUDIO • Accra, Ghana<br><br><b style="color:#FFD700;font-size:15px;letter-spacing:3px">★ POWERED BY SALVATION TECH ★</b><br><small>Salvation Tech - We Build The Future • © 2026</small></div>
+</div>
 <script>
-let alarmSet="";
+let alarmSet="";let isPlaying=false;
 function loadUser(){let n=localStorage.getItem('salvationName');let p=localStorage.getItem('salvationPhoto');if(n){document.getElementById('userName').textContent=n;document.getElementById('welcome').style.display='none';}if(p){document.getElementById('myPhoto').src=p;}}
 function saveUser(){let n=document.getElementById('nameInput').value.trim();if(!n){alert("Abeg put your name first");return;}localStorage.setItem('salvationName',n);document.getElementById('userName').textContent=n;let f=document.getElementById('photoWelcome').files[0];if(f){let r=new FileReader();r.onload=function(e){localStorage.setItem('salvationPhoto',e.target.result);document.getElementById('myPhoto').src=e.target.result;};r.readAsDataURL(f);}document.getElementById('welcome').style.display='none';}
 function changeName(){let n=prompt("Enter new name",localStorage.getItem('salvationName')||"");if(n){localStorage.setItem('salvationName',n);document.getElementById('userName').textContent=n;}}
+function toggleMusic(){let a=document.getElementById('myMusic');let b=document.getElementById('musicBtn');if(!isPlaying){a.play();b.textContent="⏸️ PAUSE MUSIC";isPlaying=true;}else{a.pause();b.textContent="▶️ PLAY MUSIC";isPlaying=false;}}
+function shareWatch(){let link=window.location.href;let text="🔥 I JUST BUILT MY OWN WATCH APP! Open am, put YOUR name & photo: "+link;if(navigator.share){navigator.share({title:"Salvation Watch",text:text,url:link});}else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}}
+function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>{document.getElementById('shareStatus').textContent="✅ Link copied! Paste am for WhatsApp Status";});}
 function tick(){let n=new Date(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();let ap=h>=12?'PM':'AM',h12=h%12||12;document.getElementById('time').textContent=String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ap;document.getElementById('date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});document.getElementById('s').style.transform=`translateX(-50%) rotate(${s*6}deg)`;document.getElementById('m').style.transform=`translateX(-50%) rotate(${m*6+s*0.1}deg)`;document.getElementById('h').style.transform=`translateX(-50%) rotate(${(h%12)*30+m*0.5}deg)`;if(alarmSet){let cur=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');if(cur===alarmSet && s<3){ringAlarm();}}}
 function setAlarm(){alarmSet=document.getElementById('alarmTime').value;document.getElementById('alarmStatus').textContent="Alarm set for "+alarmSet;alert("Alarm set for "+alarmSet);}
 function ringAlarm(){let ctx=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<5;i++){let o=ctx.createOscillator();o.connect(ctx.destination);o.frequency.value=880;o.start(ctx.currentTime+i*0.4);o.stop(ctx.currentTime+i*0.4+0.3);}if(navigator.vibrate) navigator.vibrate([500,200,500]);alert("⏰ SALVATION ALARM! Time don reach!");alarmSet="";}
